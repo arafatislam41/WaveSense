@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.woff2 binary
+WaveSense.html linguist-generated=true
+data/homehar.json linguist-generated=true
+docs/signals.svg linguist-generated=true
