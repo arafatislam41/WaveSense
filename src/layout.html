@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="Md. Arafat Islam">
-<meta name="description" content="WaveSense is a self-contained WiFi CSI simulator and replay lab. Recorded samples and processing run locally.">
+<meta name="description" content="WaveSense is a self-contained WiFi CSI simulator, replay lab and USB sensor console. Recorded samples and processing run locally.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='9' fill='%230c121a'/%3E%3Cpath stroke='%2345ebd4' stroke-width='3' stroke-linecap='round' d='M5 19v5m6-12v17m7-22v28m7-20v13m7-17v18m6-12v7'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#090e14">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'">
@@ -20,7 +20,7 @@
 <main class="wrap">
 <!--REPLAY-->
 <div class="heading" id="mainHead"><div class="title"><h1 id="title">Motion monitor</h1><div class="metadata"><i data-icon="wifi"></i>2.4 GHz<span></span>20 Hz<span></span>32 subcarriers</div></div>
-<div class="actions"><button id="record">Record</button><button id="export"><i data-icon="download"></i>Export CSV</button><button class="primary" id="pause"><i data-icon="pause"></i>Pause</button></div></div>
+<div class="actions"><button id="device">Live CSI</button><button id="record">Record</button><button id="export"><i data-icon="download"></i>Export CSV</button><button class="primary" id="pause"><i data-icon="pause"></i>Pause</button></div></div>
 <div id="recNotice" role="status" hidden></div><section id="display">
 <div class="grid">
 <article id="field">
@@ -61,8 +61,9 @@
 <label>Noise level<select id="noise"><option value="1">Quiet · 1×</option><option value="3">Moderate · 3×</option><option value="6">Noisy · 6×</option></select></label>
 <p lang="bn">Room loop বেছে নিলে মডেলটি ঘুরে হাঁটবে। সিগন্যালের পথে এলে পরিবর্তন বেশি হবে। শব্দের মাত্রা পাল্টালে আবার Calibrate করো।</p>
 <div class="actions"><button>Cancel</button><button class="primary" value="apply">Apply</button></div></form></dialog>
+<!--HARDWARE-->
 <dialog id="guide"><form method="dialog"><button class="square close" aria-label="Close guide"><i data-icon="x"></i></button></form><h2>WaveSense · Quick guide</h2>
-<p class="signature">WaveSense v1.0.0 · A project by <a href="https://github.com/arafatislam41/WaveSense" target="_blank" rel="noopener noreferrer">Md. Arafat Islam</a></p>
+<p class="signature">WaveSense v1.1.0-beta.1 · A project by <a href="https://github.com/arafatislam41/WaveSense" target="_blank" rel="noopener noreferrer">Md. Arafat Islam</a></p>
 <p lang="bn">Monitor একটি সিমুলেশন। আসল WiFi সিগন্যাল বা ক্যামেরা ব্যবহার করা হচ্ছে না।</p>
 <p lang="bn"><b>Empty</b> দিয়ে শুরু করো। এরপর <b>Standing</b> আর <b>Walking</b> বেছে নিয়ে গ্রাফ এবং স্কোরের পরিবর্তন দেখো। স্থির দাঁড়িয়ে থাকলে নড়াচড়া ধরা না-ও পড়তে পারে।</p>
 <p lang="bn"><b>Sensitivity</b> বাড়ালে কম পরিবর্তনেও নড়াচড়া ধরা পড়ে। <b>Calibrate</b> চাপলে ৩ সেকেন্ড খালি ঘরের কৃত্রিম ডেটা মেপে আবার আগের দৃশ্যে ফিরবে।</p>
@@ -70,7 +71,7 @@
 <p lang="bn"><b>Replay lab</b> থেকে আসল ESP32-C6 ডেটার তিনটি রেকর্ডিং চালাতে পারো। গ্রাফের ওপরের সবুজ অংশ ডিটেক্টরের সিদ্ধান্ত, হলুদ রেখা তার সীমা। নিচের হিটম্যাপে প্রতিটি সারি একটি চ্যানেল। বেগুনি মানে মধ্যমানের নিচে, সবুজ মানে উপরে।</p>
 <p lang="bn"><b>Interference test</b> একটি সিমুলেশন। বেগুনি দাগগুলো প্রকৃতপক্ষে কখন হাঁটা সিমুলেট করা হয়েছে তা দেখায়। গেইন পরিবর্তন বা দুর্বল সিগন্যালে ডিটেক্টর কোথায় ভুল করে তা এখানে দেখা যাবে।</p>
 <p lang="bn"><b>Record</b> চাপলে নতুন সিমুলেটেড নমুনা সেভ করা শুরু হবে। অন্তত ২ সেকেন্ড পরে Stop চাপো। Replay lab খুললেও রেকর্ডিং শেষ হবে। সর্বোচ্চ ১০টি ক্লিপ রাখা যায়। প্রয়োজনীয় ডেটা CSV হিসেবে সংরক্ষণ করো।</p>
-<p>Replay lab includes three 40-second HomeHAR excerpts. Recordings are local to this browser profile. Use Export CSV to keep your own copy. This release has no live radio input.</p>
+<p>Replay lab includes three 40-second HomeHAR excerpts. Recordings are local to this browser profile. Use Export CSV to keep your own copy. For USB input select Live CSI from Monitor. Flash only a compatible ESP32-S3, connect and provision WiFi. Calibrate with a still room. The Live CSI panel pauses the simulator.</p>
 <p>Motion score measures signal variation, not probability. The detector switches off five points below the threshold. Amplitudes use arbitrary units.</p>
 <p>Each session starts with 15 seconds of generated walking data. Export CSV saves the last 10 minutes of samples. Reloading clears the session.</p></dialog>
 <dialog id="confirm"><h2>Start a new session?</h2><p>This clears the graph and event log and restores the default settings. Export first to keep your samples.</p><form method="dialog" class="actions"><button>Cancel</button><button class="primary" value="reset">Start new session</button></form></dialog>

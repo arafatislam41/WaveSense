@@ -1,0 +1,104 @@
+<dialog id="hardware" aria-labelledby="usbTitle">
+  <div class="usbRow">
+    <div>
+      <small>WAVESENSE &nbsp; / &nbsp; USB SERIAL</small>
+      <h2 id="usbTitle">Live CSI</h2>
+    </div>
+    <button id="usbExit">Back to monitor</button>
+  </div>
+  <div class="usbGrid">
+    <div>
+      <section>
+        <small>01 &nbsp; / &nbsp; ESP32-S3</small>
+        <p lang="bn">
+          প্রথমবার ডেটা কেবল দিয়ে বোর্ডের UART পোর্ট লাগিয়ে Flash চাপো। আগে ফ্ল্যাশ করে থাকলে সরাসরি Connect
+          চাপো।
+        </p>
+        <div class="usbRow">
+          <button id="usbFlash">Flash ESP32-S3</button
+          ><button class="primary" id="usbConnect">Connect USB</button>
+        </div>
+        <progress id="usbProgress" max="100" value="0" hidden></progress>
+        <p role="status" id="usbHint"></p>
+        <details>
+          <summary>Board requirements &amp; recovery</summary>
+          <p>
+            ESP32-S3, 4 MB or larger quad flash, e.g. DevKitC-1 N16R8. No octal flash. Close other serial
+            apps. If sync fails hold BOOT, tap RESET, release BOOT and retry. After flashing tap RESET if
+            needed, then reconnect. A USB bridge may require a Windows driver.
+          </p>
+        </details>
+      </section>
+      <section>
+        <small>02 &nbsp; / &nbsp; 2.4 GHz WiFi</small>
+        <form id="usbForm" autocomplete="off">
+          <label
+            >Network name (SSID)<input
+              id="usbName"
+              type="text"
+              maxlength="32"
+              required
+              autocomplete="off"
+              spellcheck="false"
+              disabled
+          /></label>
+          <label
+            >WiFi password<input
+              id="usbKey"
+              type="password"
+              maxlength="63"
+              required
+              autocomplete="off"
+              disabled
+          /></label>
+          <div class="usbRow">
+            <button id="usbJoin" class="primary" disabled>Save on board</button
+            ><button type="button" id="usbForget" disabled>Forget WiFi</button>
+          </div>
+        </form>
+        <p lang="bn">
+          নিজের বোর্ডেই পাঠাও। সংযোগ সফল হলে বোর্ডের মেমোরিতে পাসওয়ার্ড এনক্রিপশন ছাড়াই সেভ হয়। পরের বার শুধু
+          Connect USB চাপবে।
+        </p>
+      </section>
+    </div>
+    <div>
+      <section>
+        <div class="usbRow">
+          <small>03 &nbsp; / &nbsp; CHANNEL VARIATION</small><span id="usbState">Disconnected</span>
+        </div>
+        <h3 id="usbMotion">No data</h3>
+        <div class="usbStats">
+          <div>Frame rate<b id="usbRate">—</b></div>
+          <div>RSSI<b id="usbRssi">—</b></div>
+          <div>CSI packets<b id="usbCount">0</b></div>
+        </div>
+        <div class="usbRow">Amplitude · 32 subcarriers<span id="usbTime"></span></div>
+        <canvas id="usbBars" width="800" height="164" aria-label="Current CSI amplitudes"></canvas>
+        <div class="usbRow">Motion score<span id="usbLevel">—</span></div>
+        <canvas
+          id="usbTrace"
+          width="800"
+          height="148"
+          aria-label="Recent movement scores and threshold"
+        ></canvas>
+        <label>Sensitivity<input id="usbSense" type="range" min="0" max="100" value="50" /></label>
+        <div class="usbRow">
+          <button id="usbCal" disabled>Calibrate · 5 s</button
+          ><button id="usbSave" disabled>Export CSV</button>
+        </div>
+        <p lang="bn">
+          রাউটার ও বোর্ড স্থির রাখো। Calibrate চেপে ৫ সেকেন্ড ঘরে নড়াচড়া বন্ধ রাখো। তারপর দুটোর মাঝ দিয়ে হেঁটে
+          দেখো। ফ্যান বা অন্য কিছুর নড়াচড়াতেও সিগন্যাল বদলাতে পারে।
+        </p>
+        <details>
+          <summary id="usbClip">No capture yet</summary>
+          <p>
+            Export saves the latest continuous clip (2 seconds to 10 minutes). Use Replay lab → Import CSV.
+            Gaps split clips. A score measures signal changes and cannot identify people, position or pose.
+          </p>
+        </details>
+      </section>
+    </div>
+  </div>
+</dialog>
