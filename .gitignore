@@ -16,3 +16,6 @@ playwright-report/
 recordings/
 exports/
 dist/
+firmware/WaveSenseS3/build/
+firmware/WaveSenseS3/sdkconfig
+firmware/WaveSenseS3/sdkconfig.old
