@@ -1,0 +1,57 @@
+<section id="studio" hidden>
+<div class="heading">
+<div class="title"><div class="printBy">WaveSense v1.0.0 · Md. Arafat Islam</div><h1>Replay lab</h1><div class="metadata">Offline analysis<span></span>20 Hz<span></span>32 channels</div></div>
+<div class="actions"><button id="report"><i data-icon="chart"></i>Print report</button><button id="clipExport"><i data-icon="download"></i>Export CSV</button><button class="primary" id="upload"><i data-icon="plus"></i>Import CSV</button></div>
+<input type="file" hidden id="picker" accept=".csv,text/csv">
+</div>
+<div id="notice" role="status" hidden></div>
+<div class="studioGrid">
+<article id="library">
+<h2><i data-icon="layers"></i>Recordings</h2>
+<h3>ESP32-C6 <span>· HomeHAR</span></h3>
+<div id="samples"></div>
+<h3>Simulation</h3><div id="synthetic"></div>
+<h3>My clips <span id="storeCount"></span></h3><div id="personal"></div>
+<p class="hint">Record on the Monitor tab or import a CSV. Clips stay in this browser when local storage is available.</p>
+<button id="format"><i data-icon="help"></i>Supported formats</button>
+</article>
+<div class="analysis">
+<article id="playback">
+<div class="bar"><h2 id="clipTitle"></h2><span class="source" id="source"></span></div>
+<p id="detail"></p>
+<div class="stats" id="stats"></div>
+<div class="trackHead"><h3>Motion score</h3><span id="scoreRead"></span></div>
+<div id="track">
+<canvas id="timeline" aria-label="Motion score, threshold, and channel deviations across the recording"></canvas>
+<div id="needle"></div>
+</div>
+<div class="axis"><span>00:00</span><span id="mid"></span><span id="end"></span></div>
+<div class="keys"><span>Channel deviation</span><span>−</span><i></i><span>+</span><span id="colorRange"></span></div>
+<div class="transport">
+<button id="play" class="primary" aria-label="Play recording"></button>
+<output id="position"></output><input type="range" id="seek" aria-label="Playback position" min="0" value="0">
+<select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+<button id="repeat" title="Loop playback" aria-label="Loop playback" aria-pressed="false"><i data-icon="repeat"></i></button>
+</div>
+</article>
+<article class="tuning">
+<div class="bar"><h2><i data-icon="sliders"></i>Detector settings</h2><button id="defaults">Reset</button></div>
+<div class="settings"><div><label for="processing">Amplitude</label><select id="processing"><option value="norm">Normalize gain</option><option value="raw">Raw magnitudes</option></select></div>
+<div><label for="reference">Noise reference</label><select id="reference"><option value="sim">Simulated empty</option><option value="room">HomeHAR empty</option><option value="first">Clip start · up to 3 s</option></select></div>
+<div><label for="tune">Sensitivity<output id="tuneVal"></output></label><input type="range" min="0" max="100" value="55" id="tune"></div></div>
+<label class="filterSwitch"><input id="filter" type="checkbox" checked>Suppress random noise</label><p class="hint" id="explain"></p>
+</article>
+<article id="benchmark">
+<h2><i data-icon="chart"></i>Detector comparison</h2><p class="hint" id="comparisonHint"></p><div id="compare"></div>
+</article>
+<article id="segments"><div class="bar"><h2><i data-icon="history"></i>Detected intervals</h2><span id="spanCount"></span></div><div id="spans"></div></article>
+<p class="credit">WaveSense by Md. Arafat Islam · Sample data from HomeHAR · Gad Gad, Iqra Batool, Mostafa M. Fouda, Shikhar Verma &amp; Zubair Md Fadlullah. <a href="https://huggingface.co/datasets/gadgadgad/HomeHAR" target="_blank" rel="noopener noreferrer">Source</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Shortened, filtered and converted to 32 amplitude channels at 20 Hz. Activity names come from the source files.</p>
+</div></div>
+</section>
+<dialog id="formats"><form method="dialog"><button class="square formatClose" aria-label="Close"><i data-icon="x"></i></button></form>
+<h2>CSV import</h2><p>2 seconds to 10 minutes · up to 24 MB. Each recording should contain a single link. Only amplitudes are retained.</p>
+<p><b>WaveSense</b> — export from Monitor or Replay lab. Required columns are time_s and sc_1 through sc_32 at 20 Hz. Scores are recalculated. Imported labels are ignored.</p>
+<p><b>HomeHAR I/Q</b> — type, local_timestamp (µs), data as the final column. Use CSI_DATA rows with 128 signed values and DC at index 32. Each 50 ms bin is averaged. Only isolated missing bins can be interpolated.</p>
+<p lang="bn">নিজের ফাইলের শুরুতে অন্তত ৩ সেকেন্ড নড়াচড়া না থাকলে ক্যালিব্রেশন ভালো হবে। সাধারণ WiFi স্পিড বা RSSI ফাইল এখানে চলবে না।</p>
+</dialog>
+<dialog id="remove"><h2>Delete this clip?</h2><p id="removeText"></p><form class="actions" method="dialog"><button>Cancel</button><button value="delete">Delete clip</button></form></dialog>

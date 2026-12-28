@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Md. Arafat Islam">
+<meta name="description" content="WaveSense is a self-contained WiFi CSI simulator and replay lab. Recorded samples and processing run locally.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='9' fill='%230c121a'/%3E%3Cpath stroke='%2345ebd4' stroke-width='3' stroke-linecap='round' d='M5 19v5m6-12v17m7-22v28m7-20v13m7-17v18m6-12v7'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#090e14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'">
+<title>WaveSense · WiFi CSI Lab</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg viewBox="0 0 40 36" width="40" height="36" aria-hidden="true"><path d="M3 16v5m6-12v17m7-22v28m7-20v13m7-17v18m6-12v7" stroke="currentColor" stroke-linecap="round" stroke-width="3.6"/></svg><div class="wordmark">WaveSense<small>by Md. Arafat Islam</small></div></div>
+<nav><button id="monitor" aria-pressed="true"><i data-icon="monitor"></i>Monitor</button><button id="replay" aria-pressed="false"><i data-icon="layers"></i>Replay lab</button><button id="events" aria-pressed="false"><i data-icon="history"></i>Event log</button></nav>
+<div class="right"><span class="pill"><span class="dot"></span><span id="modeName">Simulation mode</span></span><button class="square" id="help" aria-label="How to use WaveSense" title="Quick guide"><i data-icon="help"></i></button></div>
+</div></header>
+<main class="wrap">
+<!--REPLAY-->
+<div class="heading" id="mainHead"><div class="title"><h1 id="title">Motion monitor</h1><div class="metadata"><i data-icon="wifi"></i>2.4 GHz<span></span>20 Hz<span></span>32 subcarriers</div></div>
+<div class="actions"><button id="record">Record</button><button id="export"><i data-icon="download"></i>Export CSV</button><button class="primary" id="pause"><i data-icon="pause"></i>Pause</button></div></div>
+<div id="recNotice" role="status" hidden></div><section id="display">
+<div class="grid">
+<article id="field">
+<div class="fieldHead"><h2><i data-icon="cube"></i>3D signal field</h2><span id="live"><span class="dot"></span><b id="liveLabel">RUNNING</b></span></div>
+<canvas id="room" aria-label="Simulated room. Drag to rotate, or use the arrow keys. Use plus and minus to zoom." tabindex="0"></canvas>
+<div class="fieldFoot"><span><i data-icon="rotate"></i>Drag to rotate</span><div class="tools"><button id="setup" title="Room setup" aria-label="Room setup"><i data-icon="sliders"></i><span>Room setup</span></button>
+<button id="in" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button><button id="out" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button><button id="home" title="Reset view" aria-label="Reset view"><i data-icon="reset"></i></button><button id="expand" title="Expand view" aria-label="Expand view"><i data-icon="expand"></i></button></div></div>
+</article>
+<article id="detector">
+<h2><i data-icon="pulse"></i>Motion detector</h2>
+<div class="reading"><span id="status" role="status"></span><span class="numeric"><strong id="score">0</strong> / 100</span></div>
+<div class="meter" title="Motion score and detection threshold"><div id="level"></div><div id="marker"></div></div>
+<div class="scale"><span>Motion score</span><span id="threshold"></span></div>
+<div class="line"></div>
+<h3>Simulated scene</h3>
+<div class="scenes"><button data-scene="empty"><i data-icon="empty"></i>Empty</button><button data-scene="standing"><i data-icon="stand"></i>Standing</button><button data-scene="walking"><i data-icon="walk"></i>Walking</button></div>
+<label for="sensitivity">Sensitivity <output id="value">55%</output></label>
+<input id="sensitivity" type="range" min="0" max="100" value="55">
+<button id="calibrate"><i data-icon="target"></i><span id="calLabel">Calibrate empty room</span></button>
+</article></div>
+<article class="history">
+<div class="bar"><h2><i data-icon="chart"></i>Signal history</h2>
+<div class="modes"><button data-mode="signal" aria-pressed="true">CSI amplitude</button><button data-mode="score">Motion score</button><button data-mode="heat">Heatmap</button></div>
+<select aria-label="Graph duration" id="span"><option value="15">15 sec</option><option value="30">30 sec</option><option value="60">60 sec</option></select></div>
+<div id="plot"><canvas id="graph" aria-label="Simulated amplitude over time"></canvas><div id="tip" hidden></div></div>
+<div class="legend" id="legend"></div>
+</article>
+</section>
+<article id="log" hidden><div class="bar"><h2><i data-icon="history"></i>Session events</h2><button id="reset"><i data-icon="reset"></i>New session</button></div>
+<div class="table"><table><thead><tr><th>Elapsed</th><th>Event</th><th>Scene</th><th>Score</th></tr></thead><tbody id="entries"></tbody></table></div>
+<p>Latest 500 events · CSV contains up to 10 minutes of simulated samples.</p></article>
+<footer><span><i data-icon="chip"></i>ESP32 offline</span><span>Simulated data only · No WiFi or camera input</span><span><i data-icon="clock"></i><b id="clock">00:00:00</b></span></footer>
+</main>
+<dialog id="setupDialog"><form method="dialog">
+<h2>Room setup</h2><p>Change the simulation path, gait speed and signal noise. These settings apply to Monitor only.</p>
+<label>Walking path<select id="route"><option value="center">In place</option><option value="loop">Room loop</option></select></label>
+<label>Walking speed<select id="pace"><option value="0.6">Slow · 0.6×</option><option value="1">Normal · 1×</option><option value="1.5">Fast · 1.5×</option></select></label>
+<label>Noise level<select id="noise"><option value="1">Quiet · 1×</option><option value="3">Moderate · 3×</option><option value="6">Noisy · 6×</option></select></label>
+<p lang="bn">Room loop বেছে নিলে মডেলটি ঘুরে হাঁটবে। সিগন্যালের পথে এলে পরিবর্তন বেশি হবে। শব্দের মাত্রা পাল্টালে আবার Calibrate করো।</p>
+<div class="actions"><button>Cancel</button><button class="primary" value="apply">Apply</button></div></form></dialog>
+<dialog id="guide"><form method="dialog"><button class="square close" aria-label="Close guide"><i data-icon="x"></i></button></form><h2>WaveSense · Quick guide</h2>
+<p class="signature">WaveSense v1.0.0 · A project by <a href="https://github.com/arafatislam41/WaveSense" target="_blank" rel="noopener noreferrer">Md. Arafat Islam</a></p>
+<p lang="bn">Monitor একটি সিমুলেশন। আসল WiFi সিগন্যাল বা ক্যামেরা ব্যবহার করা হচ্ছে না।</p>
+<p lang="bn"><b>Empty</b> দিয়ে শুরু করো। এরপর <b>Standing</b> আর <b>Walking</b> বেছে নিয়ে গ্রাফ এবং স্কোরের পরিবর্তন দেখো। স্থির দাঁড়িয়ে থাকলে নড়াচড়া ধরা না-ও পড়তে পারে।</p>
+<p lang="bn"><b>Sensitivity</b> বাড়ালে কম পরিবর্তনেও নড়াচড়া ধরা পড়ে। <b>Calibrate</b> চাপলে ৩ সেকেন্ড খালি ঘরের কৃত্রিম ডেটা মেপে আবার আগের দৃশ্যে ফিরবে।</p>
+<p lang="bn">3D মডেলটি নির্বাচিত দৃশ্যের অ্যানিমেশন। এটি কারও আসল অবস্থান বা ভঙ্গি দেখায় না। TX সিগন্যাল পাঠায়, RX গ্রহণ করে।</p><p lang="bn">3D দৃশ্যের নিচে স্লাইডার আইকন থেকে Room setup খোলো। হাঁটার গতি, পথ ও সিগন্যালের শব্দ বদলানো যাবে।</p>
+<p lang="bn"><b>Replay lab</b> থেকে আসল ESP32-C6 ডেটার তিনটি রেকর্ডিং চালাতে পারো। গ্রাফের ওপরের সবুজ অংশ ডিটেক্টরের সিদ্ধান্ত, হলুদ রেখা তার সীমা। নিচের হিটম্যাপে প্রতিটি সারি একটি চ্যানেল। বেগুনি মানে মধ্যমানের নিচে, সবুজ মানে উপরে।</p>
+<p lang="bn"><b>Interference test</b> একটি সিমুলেশন। বেগুনি দাগগুলো প্রকৃতপক্ষে কখন হাঁটা সিমুলেট করা হয়েছে তা দেখায়। গেইন পরিবর্তন বা দুর্বল সিগন্যালে ডিটেক্টর কোথায় ভুল করে তা এখানে দেখা যাবে।</p>
+<p lang="bn"><b>Record</b> চাপলে নতুন সিমুলেটেড নমুনা সেভ করা শুরু হবে। অন্তত ২ সেকেন্ড পরে Stop চাপো। Replay lab খুললেও রেকর্ডিং শেষ হবে। সর্বোচ্চ ১০টি ক্লিপ রাখা যায়। প্রয়োজনীয় ডেটা CSV হিসেবে সংরক্ষণ করো।</p>
+<p>Replay lab includes three 40-second HomeHAR excerpts. Recordings are local to this browser profile. Use Export CSV to keep your own copy. This release has no live radio input.</p>
+<p>Motion score measures signal variation, not probability. The detector switches off five points below the threshold. Amplitudes use arbitrary units.</p>
+<p>Each session starts with 15 seconds of generated walking data. Export CSV saves the last 10 minutes of samples. Reloading clears the session.</p></dialog>
+<dialog id="confirm"><h2>Start a new session?</h2><p>This clears the graph and event log and restores the default settings. Export first to keep your samples.</p><form method="dialog" class="actions"><button>Cancel</button><button class="primary" value="reset">Start new session</button></form></dialog>
+<script>/*SCRIPT*/</script></body></html>
