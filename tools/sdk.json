@@ -1,0 +1,23 @@
+{
+  "esp-x32": {
+    "host": "i686-mingw32",
+    "url": "https://github.com/espressif/crosstool-NG/releases/download/esp-14.4.0_20261030/xtensa-esp-elf-14.4.0_20261030-i686-w64-mingw32.zip",
+    "archiveFileName": "xtensa-esp-elf-14.4.0_20261030-i686-w64-mingw32.zip",
+    "checksum": "SHA-256:4f81157b84b05c32aef09475046f9ad1dd45f2ba37574b518efdcddbb8975f14",
+    "size": "203487751"
+  },
+  "esptool_py": {
+    "host": "x86_64-mingw32",
+    "url": "https://github.com/espressif/esptool/releases/download/v5.3.1/esptool-v5.3.1-windows-amd64.zip",
+    "archiveFileName": "esptool-v5.3.1-windows-amd64.zip",
+    "checksum": "SHA-256:2b4a73c45db27426685896f64ce3e557f63a64f43cc100cb65c0cc3486af96d3",
+    "size": "63962426"
+  },
+  "esp32s3-libs": {
+    "host": "i686-mingw32",
+    "url": "https://github.com/espressif/arduino-esp32/releases/download/3.3.13/esp32s3-libs-3.3.13.zip",
+    "archiveFileName": "esp32s3-libs-3.3.13.zip",
+    "checksum": "SHA-256:d9f1073a391806f6e08f2cde761d9725d6feb50b75b5bddbd4141ff2b9a6d39b",
+    "size": 87917655
+  }
+}
